@@ -4,7 +4,7 @@ import { shortName } from '../../quotes/model/if-api';
 // Все акции основного режима торгов Мосбиржи (TQBR) из открытого API биржи (ISS, с задержкой ~15 минут).
 // Нужен для «Лидеров роста и падения» по ВСЕМ бумагам (как на сайте), а также как запасной источник карты.
 export const ISS_TQBR_URL =
-  'https://iss.moex.com/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off';
+  '/api/moex/iss/engines/stock/markets/shares/boards/TQBR/securities.json?iss.meta=off';
 
 // ISS отдаёт данные в "колоночном" формате: { columns: [...], data: [[...], [...]] }
 // Разбираем это в обычный массив объектов, выбирая индекс каждой нужной колонки по имени.
