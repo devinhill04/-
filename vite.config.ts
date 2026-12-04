@@ -71,6 +71,15 @@ export default defineConfig(() => {
               }]),
           ),
         } : {}),
+        // MOEX ISS same-origin proxy: avoid browser CORS errors for bond search and dividend fallback.
+        '/api/moex/iss': {
+          target: 'https://iss.moex.com',
+          changeOrigin: true,
+          // Local development only: some networks insert a TLS certificate not trusted by Node.
+          // Production Nginx keeps upstream certificate verification enabled.
+          secure: false,
+          rewrite: (url: string) => url.replace(/^\/api\/moex\/iss/, '/iss'),
+        },
         // Календари InvestFuture: фильтры (?from=&to=&type=&page=) передаются как есть
         '/api/if-calendar/bonds': {
           target: 'https://investfuture.ru',

@@ -76,6 +76,18 @@ RUN apk add --no-cache wget curl ca-certificates \
   '    proxy_hide_header Cache-Control;' \
   '    add_header Cache-Control "public, max-age=1500";' \
   '  }' \
+  '  location ^~ /api/moex/iss/ {' \
+  '    proxy_pass https://iss.moex.com/iss/;' \
+  '    proxy_ssl_server_name on;' \
+  '    proxy_ssl_verify on;' \
+  '    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;' \
+  '    proxy_set_header Host iss.moex.com;' \
+  '    proxy_set_header Accept-Encoding "";' \
+  '    proxy_connect_timeout 5s;' \
+  '    proxy_read_timeout 12s;' \
+  '    proxy_hide_header Set-Cookie;' \
+  '    add_header Cache-Control "public, max-age=30" always;' \
+  '  }' \
   '  location /assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; try_files $uri =404; }' \
   '  location /data/ { add_header Cache-Control "no-cache, no-store, must-revalidate"; try_files $uri =404; }' \
   '  location = /index.html { add_header Cache-Control "no-cache, no-store, must-revalidate"; }' \

@@ -2,7 +2,7 @@ import type { BondEvent } from './bond-calc';
 
 // Данные облигаций из открытого API Мосбиржи (ISS). Ответы разбираются по названиям столбцов, а не по позициям.
 // Потом источник можно заменить на API InvestFuture — расчёт (bond-calc.ts) от этого не зависит.
-const ISS = 'https://iss.moex.com/iss';
+const ISS = '/api/moex/iss';
 
 type Block = { columns: string[]; data: unknown[][] } | undefined;
 const rows = (b: Block): Record<string, any>[] => (b?.columns && b.data ? b.data.map((r) => Object.fromEntries(b.columns.map((c, i) => [c.toLowerCase(), r[i]]))) : []);

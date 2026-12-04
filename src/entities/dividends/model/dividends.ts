@@ -3,7 +3,7 @@
 // Данные сейчас — открытый API Мосбиржи: список акций, цена, суммы дивидендов и даты реестра. Год (период),
 // статус решения (утверждён / рекомендация) и срок выплаты у биржи не публикуются — они придут с API InvestFuture
 // (метод дивидендов из ТЗ по календарям); до этого экран их не показывает, а не выдумывает.
-const ISS = 'https://iss.moex.com/iss';
+const ISS = '/api/moex/iss';
 
 type Block = { columns: string[]; data: unknown[][] } | undefined;
 const rows = (b: Block): Record<string, any>[] => (b?.columns && b.data ? b.data.map((r) => Object.fromEntries(b.columns.map((c, i) => [c.toLowerCase(), r[i]]))) : []);
