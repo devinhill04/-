@@ -75,6 +75,9 @@ export default defineConfig(() => {
         '/api/moex/iss': {
           target: 'https://iss.moex.com',
           changeOrigin: true,
+          // Local development only: some networks insert a TLS certificate not trusted by Node.
+          // Production Nginx keeps upstream certificate verification enabled.
+          secure: false,
           rewrite: (url: string) => url.replace(/^\/api\/moex\/iss/, '/iss'),
         },
         // Календари InvestFuture: фильтры (?from=&to=&type=&page=) передаются как есть
